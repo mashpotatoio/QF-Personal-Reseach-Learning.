@@ -1,0 +1,5 @@
+# Phase 04 experiment settings
+
+Before inspecting the holdout, adopt Master Plan v2.0's proposed 2015–2023 calibration and 2024–2025 evaluation. Daily AAPL adjusted closes (split and dividend adjustments), 252 sessions per year, fixed calibration, 100,000 paths, seed 42, horizons 1/5/21/63/252 sessions. Include only calibration returns with both endpoints in the calibration period. Eligible evaluation origins begin at the final 2023 session. Use actual adjusted session prices and no forward filling. Forecasts are physical-measure total-return proxies.
+
+Measure loss as 1 minus terminal wealth divided by initial wealth. Report 95% and 99% VaR and upper-tail mean loss (CVaR/expected shortfall). Compare GBM closed form, exact Monte Carlo and historical overlapping H-session losses from calibration. Evaluate breach frequency and realized tail mean on matched holdout dates. Compare conditional mean forecasts with persistence. The long-horizon sample has heavily overlapping returns. Lock decisions before inspecting evaluation outcomes.

@@ -1,0 +1,32 @@
+{
+  "DGS2": {
+    "source": "https://fred.stlouisfed.org/data/DGS2.txt",
+    "retrieved": "2026-12-20T15:18:28.4886581Z",
+    "sha256": "ED99EB76DF8B321D9B94052DDAFF395F568B2D76B1D10D376C000800318630EA",
+    "series": "DGS2",
+    "missing_markers": 173,
+    "unit": "bp",
+    "first": "2010-01-04",
+    "last": "2025-12-31"
+  },
+  "DGS10": {
+    "source": "https://fred.stlouisfed.org/data/DGS10.txt",
+    "retrieved": "2026-12-20T15:18:30.8736413Z",
+    "sha256": "CFF655028F95309B5678B0E9C7836F6AFA6BFAB08BD7482F079ED148D53CD05C",
+    "series": "DGS10",
+    "missing_markers": 173,
+    "unit": "bp",
+    "first": "2010-01-04",
+    "last": "2025-12-31"
+  },
+  "VIXCLS": {
+    "source": "https://fred.stlouisfed.org/data/VIXCLS.txt",
+    "retrieved": "2026-12-20T15:18:32.6967138Z",
+    "sha256": "0FBFB1A976395D145E0C56403EFAAB71F327511652CB1E0CA49AB8D3996A343D",
+    "series": "VIXCLS",
+    "missing_markers": 123,
+    "unit": "index points",
+    "first": "2010-01-04",
+    "last": "2025-12-31"
+  }
+}

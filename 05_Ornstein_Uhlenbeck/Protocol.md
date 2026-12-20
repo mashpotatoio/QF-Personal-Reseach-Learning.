@@ -1,0 +1,7 @@
+# Phase 05A synthetic protocol
+
+Freeze before computation. Time is in years and levels are in bp. Use 252 equally spaced steps per year, seed 42 (NumPy default_rng), initial level 20 bp, equilibrium 50 bp and diffusion 30 bp/√year. The primary speed is 4/year and the slow case is 0.25/year. Mathematical checks use horizons 1, 5, 21 and 63 sessions. Test near-unit stability separately at speed 1e-9/year.
+
+For the primary conditional check simulate 100,000 independent paths from the fixed initial level, iterating the exact one-step Gaussian transition. Require sample means and variances within five theoretical normal-sampling standard errors at each horizon. For a separate stationary check draw 100,000 independent equilibrium initial states, advance one session and verify the endpoint variance and lag-one correlation. Use five standard errors for variance and five Fisher-transform standard errors for correlation.
+
+For each speed fit intercept, slope and Gaussian innovation variance by conditional least squares on 500 independent five-year series, 1,260 changes each, initialized at equilibrium in distribution. Show incompatible slopes separately and exclude them only from OU parameter summaries. Report conditional-on-valid mean bias, median, standard deviation and 5th/95th percentiles. Weak identification and extreme valid long-run levels can influence averages. No tuning to the private Treasury holdout.
