@@ -1,4 +1,44 @@
-# Quantitative finance research
+# Quantitative Finance — Personal Research & Learning
+
+## About This Repository
+
+This repository is a collection of my personal notes, research, and coding experiments in quantitative finance. It brings together concepts from my studies, independent learning, and topics that I find particularly interesting in financial mathematics and quantitative trading.
+
+Rather than focusing solely on theoretical concepts, I aim to connect mathematics, statistics, and programming with practical financial applications through simulations, numerical experiments, and historical market data.
+
+## Topics Covered
+
+- Financial Mathematics and Mathematical Foundations
+- Forward Pricing and Arbitrage
+- Option Pricing and Portfolio Replication
+- Brownian Motion and Arithmetic Brownian Motion
+- Geometric Brownian Motion and Risk Analysis
+- Ornstein–Uhlenbeck Process and Mean Reversion
+- Merton Jump Diffusion Model
+- Forward Price Dynamics
+- Black–Scholes Model and Delta Hedging
+
+## Research Approach
+
+Each topic may include mathematical derivations, Python implementations, numerical simulations, historical market applications, model evaluation, and discussions of assumptions and limitations.
+
+The main objective is to understand not only how financial models work, but also when they are useful, where they fail, and how their theoretical assumptions compare with actual market behaviour.
+
+## Work in Progress
+
+This repository is an ongoing personal learning project. Its contents will continue to evolve as I explore new topics, improve my understanding, and revisit previous experiments.
+
+Some implementations and findings may be incomplete or subject to revision.
+
+## Disclaimer
+
+All materials in this repository are intended solely for educational and personal research purposes.
+
+Nothing in this repository constitutes financial, investment, or trading advice. The models, simulations, and historical results presented here do not guarantee future performance and should not be relied upon for investment decisions.
+
+Any errors, limitations, or interpretations are my own.
+
+-------------------------------------------------------------------------------
 
 Start with [forward pricing and arbitrage](01_Forward_Pricing_and_Arbitrage/README.md). The [roadmap](ROADMAP.md), [handoff](HANDOFF.md) and [chapter template](templates/Chapter.md) track the research workflow.
 
