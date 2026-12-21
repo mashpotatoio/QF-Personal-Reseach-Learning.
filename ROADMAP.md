@@ -9,5 +9,5 @@
 - 07 — Forward price dynamics.
 - 08 — Black–Scholes, Greeks and delta hedging.
 
-[Worked OU results](05_Ornstein_Uhlenbeck/Results.ipynb)
+[Current state](PROJECT_STATE.md) · [Worked OU results](05_Ornstein_Uhlenbeck/Results.ipynb)
 
