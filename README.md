@@ -40,9 +40,7 @@ Any errors, limitations, or interpretations are my own.
 
 -------------------------------------------------------------------------------
 
-Start with [forward pricing and arbitrage](01_Forward_Pricing_and_Arbitrage/README.md). The [roadmap](ROADMAP.md), [handoff](HANDOFF.md) and [chapter template](templates/Chapter.md) track the research workflow.
-
-See [AGENTS.md](AGENTS.md) for research, verification and publication instructions.
+Start with [forward pricing and arbitrage](01_Forward_Pricing_and_Arbitrage/README.md). The [roadmap](ROADMAP.md) and [chapter template](templates/Chapter.md) track the research workflow.
 
 Run from the project root with Python 3.
 
