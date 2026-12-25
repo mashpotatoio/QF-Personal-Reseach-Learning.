@@ -1,4 +1,9 @@
 """Phase 04B historical-only controls. Never modifies accepted Phase 04 outputs."""
+from pathlib import Path
+import sys
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
+
 import json
 from math import ceil
 from pathlib import Path
@@ -7,7 +12,8 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from scipy.special import ndtr, ndtri
-from experiments.apple_gbm import source, write, CHAPTER
+from experiments.apple_gbm import source, write
+CHAPTER = Path(__file__).resolve().parents[1]
 
 DEST=CHAPTER/'figures'/'phase_04b'
 MU=.27191741093243366
@@ -106,7 +112,7 @@ def main():
     dates,p=source()
     ret=np.diff(np.log(p)); rd=dates[1:]
     train=ret[rd<np.datetime64('2024-01-01')]
-    accepted=json.loads((CHAPTER/'calibration.json').read_text())
+    accepted=json.loads((CHAPTER.parent/'calibration.json').read_text())
     fixed=252*np.var(train,ddof=1)
     assert len(train)==2263 and abs(np.sqrt(fixed)-accepted['annual_vol'])<1e-12
     assert abs(252*(train.mean()+train.var(ddof=1)/2)-MU)<1e-12

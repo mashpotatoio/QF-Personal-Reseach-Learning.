@@ -3,13 +3,18 @@
 Execute new code cells in order in a fresh Python process (this module's process).
 This is not a Jupyter/Colab kernel execution or hosted compatibility certification.
 """
+from pathlib import Path
+import sys
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
+
 import base64
 import contextlib
 import csv
 import io
 import json
 from pathlib import Path
-from experiments.apple_gbm import CHAPTER
+CHAPTER = Path(__file__).resolve().parents[1]
 
 
 def md(text):
@@ -30,7 +35,7 @@ def figure(name,text):
 SETUP='''from pathlib import Path
 import os, sys, json, csv, importlib.util, subprocess
 candidates = [Path.cwd(), *Path.cwd().parents, Path.cwd() / 'quant-learning']
-root = next((p for p in candidates if (p / 'experiments/apple_volatility.py').exists()), None)
+root = next((p for p in candidates if (p / 'experiments/apple_gbm.py').exists()), None)
 if root is None:
     raise RuntimeError('Open this notebook inside the cloned repository; see setup instructions above.')
 os.chdir(root)
@@ -38,7 +43,8 @@ if str(root) not in sys.path:
     sys.path.insert(0, str(root))
 if any(importlib.util.find_spec(p) is None for p in ('numpy', 'scipy', 'matplotlib')):
     subprocess.check_call([sys.executable, '-m', 'pip', 'install', '-r', 'requirements.txt'])
-chapter = root / '04_GBM_and_Risk_Analysis'
+chapter = root / '04_GBM_and_Risk_Analysis' / 'what ever you do i dont even understand what you did'
+sys.path.insert(0, str(chapter / 'background_code'))
 print('Repository located; dependencies available. No network market-data request is made.')'''
 
 
@@ -107,9 +113,9 @@ Fixed physical drift remains 27.19% for the primary experiment and zero in a sen
 From the Git root, install requirements.txt with Python, then run:
 
 ```powershell
-py -m experiments.apple_volatility
-py -m experiments.volatility_controls
-py -m experiments.phase04b_report
+py "04_GBM_and_Risk_Analysis/what ever you do i dont even understand what you did/background_code/apple_volatility.py"
+py "04_GBM_and_Risk_Analysis/what ever you do i dont even understand what you did/background_code/volatility_controls.py"
+py "04_GBM_and_Risk_Analysis/what ever you do i dont even understand what you did/background_code/phase04b_report.py"
 py -m experiments.forward
 py -m unittest discover -s tests -v
 ```
@@ -131,7 +137,7 @@ Run from the repository root or this chapter. On Colab first clone the exact rep
 Use a repository revision that includes Phase 04B. The next cell installs requirements only if NumPy/SciPy/Matplotlib are missing. No hidden input is downloaded. Restricted raw data must be supplied locally by an authorized user; it is never embedded here. Saved figures and aggregate outputs support offline reading. Hosted Colab has not been verified. See the protocol for seeds, sample definitions and the two time conventions.'''
     market=[md(introduction),md(setup_md),code(SETUP),md('## Inputs and historical mechanics\n\nCompute log returns and origin-time estimates only if the verified local input exists. Otherwise saved aggregate evidence remains readable. Sample variance uses ddof=1; annual sigma is sqrt(252)*daily sigma. EWMA uses lambda=.94 and zero daily mean. See the theory file for derivations.'),code('''import numpy as np
 from experiments.apple_gbm import source, CACHE
-from experiments.apple_volatility import estimates
+from apple_volatility import estimates
 if CACHE.exists():
     dates, price = source()
     r = np.diff(np.log(price))
@@ -161,7 +167,7 @@ assert abs(iv.volatility-.2) < 1e-8
 print(json.loads((chapter/'phase_04b_synthetic_checks.json').read_text())['american'])''')])
     for name in ('synthetic_options','synthetic_surface','synthetic_gbm','historical_gbm_comparison'):
         market.append(figure(name,interpretations[name]))
-    market.extend([md('## Exercise: why does sigma change the median but not the mean?\n\nChange sigma=.20 to .40 below, then change mu to zero. Predict the mean and median before running. A fixed volatility per origin remains a constant-coefficient conditional forecast, even when estimates change across origins.'),code('''from experiments.apple_volatility import distribution
+    market.extend([md('## Exercise: why does sigma change the median but not the mean?\n\nChange sigma=.20 to .40 below, then change mu to zero. Predict the mean and median before running. A fixed volatility per origin remains a constant-coefficient conditional forecast, even when estimates change across origins.'),code('''from apple_volatility import distribution
 sigma, mu, t = .20, .27191741093243366, 21/252
 print('Analytic mean:', 100*np.exp(mu*t))
 print('Analytic median:', distribution(100,mu,sigma*sigma*t,t,0))
@@ -197,18 +203,7 @@ Acquire an authorized historical chain or synchronized current snapshot, with ma
 Raw data and observation-level ledgers are not included in the repository. Hosted Colab execution has not been tested.
 ''')]
     notebook(conclusion,CHAPTER/'Conclusion.ipynb')
-    root=Path('Simulation.ipynb'); nb=json.loads(root.read_text(encoding='utf-8'))
-    # Idempotently replace only this extension; preserve all accepted sections.
-    nb['cells']=[c for c in nb['cells'] if not c.get('metadata',{}).get('phase04b')]
-    extra=[md('## Phase 04B — historical versus implied volatility\n\nHistorical-only and synthetic stages are complete; empirical IV comparison is blocked. [Application](04_GBM_and_Risk_Analysis/Market_Application.ipynb) · [Conclusion](04_GBM_and_Risk_Analysis/Conclusion.ipynb) · [Results](04_GBM_and_Risk_Analysis/Phase_04B_Results.md).')]
-    for name in ('historical_volatility','return_diagnostics','coverage_and_uncertainty','synthetic_options','synthetic_gbm'):
-        extra.append(figure(name,interpretations[name]))
-    for i,c in enumerate(extra):
-        c['metadata']['phase04b']=True
-        c['id']=f'phase04b-root-{i}'
-    nb['cells'].extend(extra)
-    root.write_text(json.dumps(nb,ensure_ascii=False,indent=1)+'\n',encoding='utf-8')
-    print('Built results, application, conclusion and root overview; new code cells executed without errors.')
+    print('Built archived background report and notebooks only.')
 
 
 if __name__=='__main__':

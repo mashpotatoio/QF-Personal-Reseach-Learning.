@@ -1,7 +1,11 @@
+from pathlib import Path
+import sys
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
 import unittest
 import numpy as np
 from scipy.special import ndtri
-from experiments.apple_volatility import estimates,targets,distribution,scores,paired_interval,matched_iv_variance
+from apple_volatility import estimates,targets,distribution,scores,paired_interval,matched_iv_variance
 
 
 class AppleVolatilityTests(unittest.TestCase):

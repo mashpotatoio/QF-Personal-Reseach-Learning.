@@ -1,11 +1,17 @@
 """Synthetic teaching controls, never AAPL market observations."""
+from pathlib import Path
+import sys
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
+
 import json
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy.optimize import minimize_scalar
 from scipy.special import ndtri
-from experiments.apple_gbm import CHAPTER, write
-from experiments.apple_volatility import save, distribution, MU
+from experiments.apple_gbm import write
+CHAPTER = Path(__file__).resolve().parents[1]
+from apple_volatility import save, distribution, MU
 from experiments.implied_volatility import bsm, implied_vol, total_variance_iv, american_iv
 from experiments.binomial import crr_price
 

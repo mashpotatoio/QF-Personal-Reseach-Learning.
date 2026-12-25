@@ -1,10 +1,12 @@
 # Apple GBM and Monte Carlo risk
 
-## Phase 04B extension: does option IV improve the forecast?
+## Phase 04B: can one BSM volatility explain actual AAPL options?
 
-[Conclusion notebook](Conclusion.ipynb) · [Worked application](Market_Application.ipynb) · [Frozen protocol](Phase_04B_Protocol.md) · [Theory](Phase_04B_Theory.md) · [Results and reproduction](Phase_04B_Results.md) · [Data availability](Phase_04B_Data.md).
+[Conclusion notebook](Conclusion.ipynb) ? [Actual-quote application](Market_Application.ipynb) ? [Results](Phase_04B_Results.md) ? [Cross-sectional protocol](Phase_04B_Cross_Section_Protocol.md) ? [Theory](Phase_04B_Theory.md) ? [Data provenance](Phase_04B_Data.md).
 
-Historical controls and synthetic pricing tests are complete. On 482 matched 30-calendar-day forecasts, fixed-volatility MAE is 8.92 annual percentage points, versus 9.90 for rolling60 and 9.22 for EWMA; paired QLIKE intervals include zero. No authorized AAPL options history or synchronized current chain is available, so empirical IV superiority, market smile diagnostics and a prospective market forecast remain untested. The original accepted Phase 04 evidence below is preserved. See [Chapter 02](../02_Option_Pricing/README.md) for binomial foundations and planned [Chapter 08](../08_Black_Scholes_and_Greeks/) for Black–Scholes research.
+Actual delayed Nasdaq quotes retain 97 calls and 86 puts. A common volatility of 22.25%, calibrated on 27 near-ATM calls, prices 25.71% of 70 separate calls within their bid?ask spreads (MAE USD 0.8346). The validation quotes' identified IV intervals have no joint intersection under the stated inputs. This challenges one constant European volatility for this snapshot. Missing quote timestamps, approximate carry inputs and American exercise prevent a stronger synchronized-market rejection. Individually inverted IVs are diagnostics, not validation.
+
+The [earlier background material](<what ever you do i dont even understand what you did/README.md>) holds the off-focus historical forecasts and synthetic examples. Those results are not used as evidence for this market pricing conclusion. Original Phase 04 below remains unchanged. Related foundations: [Chapter 02](../02_Option_Pricing/README.md) and planned [Chapter 08](../08_Black_Scholes_and_Greeks/).
 
 ## Accepted Phase 04 checkpoint
 

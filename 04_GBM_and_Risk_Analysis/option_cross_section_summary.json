@@ -1,0 +1,90 @@
+{
+  "source": "Nasdaq public delayed option-chain endpoint",
+  "underlying_reference": "LAST TRADE: $345.67 (AS OF DEC 24, 2026)",
+  "reference_valuation_time": "2026-12-24T13:00:00-05:00",
+  "actual_quote_timestamps_available": false,
+  "raw_returned_rows": 588,
+  "raw_strike_maturity_rows": 579,
+  "selected_calls": 97,
+  "selected_puts": 86,
+  "calibration_calls": 27,
+  "validation_calls": 70,
+  "common_volatility": 0.22247618868011385,
+  "call_iv_min": 0.14075799058489485,
+  "call_iv_max": 0.32352743746064977,
+  "calls_low_vega": 1,
+  "call_validation_intersection": {
+    "n": 63,
+    "lower": 0.2875948052581835,
+    "upper": 0.1510293430166351,
+    "compatible": false
+  },
+  "exclusions": {
+    "missing_bid_ask_or_OI": 548,
+    "open_interest": 238,
+    "relative_spread": 98,
+    "moneyness": 82,
+    "midpoint_not_identifiable_European_IV": 8,
+    "nonpositive_or_crossed_or_zero_width": 1
+  },
+  "rate_inputs": {
+    "date": "2026-12-22",
+    "release_date": "2026-12-23",
+    "tenor_months": [
+      1,
+      3,
+      6
+    ],
+    "par_yields_percent": [
+      4.34,
+      4.45,
+      4.65
+    ],
+    "sources": [
+      "https://fred.stlouisfed.org/series/DGS1MO/",
+      "https://fred.stlouisfed.org/series/DGS3MO/",
+      "https://fred.stlouisfed.org/series/DGS6MO/"
+    ],
+    "retrieved_utc": "2026-12-25T14:42:07.268208+00:00",
+    "method": "Values read from public FRED observation pages; lagged par-yield proxies, not zero rates"
+  },
+  "quarterly_dividend": 0.27,
+  "continuous_dividend_yield": 0.003124367171001244,
+  "convergence": [
+    {
+      "kind": "call",
+      "n": 70,
+      "mean_absolute_400_800_difference": 0.0020479734954649254,
+      "max_absolute_400_800_difference": 0.010840365203925728
+    },
+    {
+      "kind": "put",
+      "n": 86,
+      "mean_absolute_400_800_difference": 0.001874630362943345,
+      "max_absolute_400_800_difference": 0.010074327067510325
+    }
+  ],
+  "provenance": [
+    {
+      "file": "nasdaq-cross-section.json",
+      "url": "https://api.nasdaq.com/api/quote/AAPL/option-chain?assetclass=stocks&limit=10000&fromdate=2027-01-01&todate=2027-03-31&excode=oprac&callput=callput&money=all&type=all",
+      "retrieved_utc": "2026-12-25T14:40:32.990055+00:00",
+      "sha256": "539ba50a09daf51097286955b69136b82f11e4a6f571da0a8a24684a0fc8877e",
+      "raw_redistribution": "unconfirmed; local only"
+    },
+    {
+      "file": "nasdaq-dividends.json",
+      "url": "https://api.nasdaq.com/api/quote/AAPL/dividends?assetclass=stocks",
+      "retrieved_utc": "2026-12-25T14:40:33.563268+00:00",
+      "sha256": "7f01b2eec28429e0814cb4b4e66a801ed5fe68a8f83736b9412544b7c0cf2bfa",
+      "raw_redistribution": "unconfirmed; local only"
+    },
+    {
+      "file": "cross_section_rates.json",
+      "sha256": "4f502803ceed032deee8accb43b8df3e321699836958866445f7d7df94334185",
+      "provider": "FRED H.15 public observation pages",
+      "retrieved_utc": "2026-12-25T14:42:07.280204+00:00"
+    }
+  ],
+  "conclusion": "Exploratory quote-consistency test only; missing timestamps prevent a synchronized market rejection."
+}

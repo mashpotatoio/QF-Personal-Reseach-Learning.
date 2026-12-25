@@ -1,6 +1,6 @@
 # Research roadmap
 
-- 04B — [Historical versus implied volatility](04_GBM_and_Risk_Analysis/Phase_04B_Results.md): historical controls and synthetic BSM/IV/American exercise checks complete locally. Market cross-section, prospective forecast and historical IV evaluation blocked on authorized synchronized option data. Preserve accepted Phase 04 and Phase 06B checkpoints; no unrelated model extensions started.
+- 04B ? [Actual AAPL option-price study](04_GBM_and_Risk_Analysis/Phase_04B_Results.md): common-volatility calibration and disjoint quote validation complete on an exploratory delayed Nasdaq snapshot. Historical forecasting/synthetic background relocated; synchronized-market confirmation and historical IV forecasting remain open.
 
 - 01 — BTC dated futures closed.
 - 02 — Binomial numerical checkpoint delivered.
