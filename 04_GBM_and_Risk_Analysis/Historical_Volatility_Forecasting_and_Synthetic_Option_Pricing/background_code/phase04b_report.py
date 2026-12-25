@@ -43,7 +43,7 @@ if str(root) not in sys.path:
     sys.path.insert(0, str(root))
 if any(importlib.util.find_spec(p) is None for p in ('numpy', 'scipy', 'matplotlib')):
     subprocess.check_call([sys.executable, '-m', 'pip', 'install', '-r', 'requirements.txt'])
-chapter = root / '04_GBM_and_Risk_Analysis' / 'what ever you do i dont even understand what you did'
+chapter = root / '04_GBM_and_Risk_Analysis' / 'Historical_Volatility_Forecasting_and_Synthetic_Option_Pricing'
 sys.path.insert(0, str(chapter / 'background_code'))
 print('Repository located; dependencies available. No network market-data request is made.')'''
 
@@ -113,9 +113,9 @@ Fixed physical drift remains 27.19% for the primary experiment and zero in a sen
 From the Git root, install requirements.txt with Python, then run:
 
 ```powershell
-py "04_GBM_and_Risk_Analysis/what ever you do i dont even understand what you did/background_code/apple_volatility.py"
-py "04_GBM_and_Risk_Analysis/what ever you do i dont even understand what you did/background_code/volatility_controls.py"
-py "04_GBM_and_Risk_Analysis/what ever you do i dont even understand what you did/background_code/phase04b_report.py"
+py "04_GBM_and_Risk_Analysis/Historical_Volatility_Forecasting_and_Synthetic_Option_Pricing/background_code/apple_volatility.py"
+py "04_GBM_and_Risk_Analysis/Historical_Volatility_Forecasting_and_Synthetic_Option_Pricing/background_code/volatility_controls.py"
+py "04_GBM_and_Risk_Analysis/Historical_Volatility_Forecasting_and_Synthetic_Option_Pricing/background_code/phase04b_report.py"
 py -m experiments.forward
 py -m unittest discover -s tests -v
 ```

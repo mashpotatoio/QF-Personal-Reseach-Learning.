@@ -6,7 +6,7 @@
 
 Actual delayed Nasdaq quotes retain 97 calls and 86 puts. A common volatility of 22.25%, calibrated on 27 near-ATM calls, prices 25.71% of 70 separate calls within their bid?ask spreads (MAE USD 0.8346). The validation quotes' identified IV intervals have no joint intersection under the stated inputs. This challenges one constant European volatility for this snapshot. Missing quote timestamps, approximate carry inputs and American exercise prevent a stronger synchronized-market rejection. Individually inverted IVs are diagnostics, not validation.
 
-The [earlier background material](<what ever you do i dont even understand what you did/README.md>) holds the off-focus historical forecasts and synthetic examples. Those results are not used as evidence for this market pricing conclusion. Original Phase 04 below remains unchanged. Related foundations: [Chapter 02](../02_Option_Pricing/README.md) and planned [Chapter 08](../08_Black_Scholes_and_Greeks/).
+The [earlier background material](<Historical_Volatility_Forecasting_and_Synthetic_Option_Pricing/README.md>) holds the off-focus historical forecasts and synthetic examples. Those results are not used as evidence for this market pricing conclusion. Original Phase 04 below remains unchanged. Related foundations: [Chapter 02](../02_Option_Pricing/README.md) and planned [Chapter 08](../08_Black_Scholes_and_Greeks/).
 
 ## Accepted Phase 04 checkpoint
 

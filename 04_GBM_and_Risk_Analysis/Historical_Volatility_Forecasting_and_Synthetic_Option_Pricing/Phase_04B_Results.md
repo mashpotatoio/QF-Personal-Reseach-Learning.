@@ -85,9 +85,9 @@ Fixed physical drift remains 27.19% for the primary experiment and zero in a sen
 From the Git root, install requirements.txt with Python, then run:
 
 ```powershell
-py "04_GBM_and_Risk_Analysis/what ever you do i dont even understand what you did/background_code/apple_volatility.py"
-py "04_GBM_and_Risk_Analysis/what ever you do i dont even understand what you did/background_code/volatility_controls.py"
-py "04_GBM_and_Risk_Analysis/what ever you do i dont even understand what you did/background_code/phase04b_report.py"
+py "04_GBM_and_Risk_Analysis/Historical_Volatility_Forecasting_and_Synthetic_Option_Pricing/background_code/apple_volatility.py"
+py "04_GBM_and_Risk_Analysis/Historical_Volatility_Forecasting_and_Synthetic_Option_Pricing/background_code/volatility_controls.py"
+py "04_GBM_and_Risk_Analysis/Historical_Volatility_Forecasting_and_Synthetic_Option_Pricing/background_code/phase04b_report.py"
 py -m experiments.forward
 py -m unittest discover -s tests -v
 ```

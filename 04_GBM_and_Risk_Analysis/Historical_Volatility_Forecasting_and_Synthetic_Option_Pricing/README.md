@@ -7,10 +7,10 @@ The accepted original Phase 04 GBM study remains outside this folder and unchang
 To reproduce this background from the Git root with the original local AAPL snapshot:
 
 ```powershell
-py "04_GBM_and_Risk_Analysis/what ever you do i dont even understand what you did/background_code/apple_volatility.py"
-py "04_GBM_and_Risk_Analysis/what ever you do i dont even understand what you did/background_code/volatility_controls.py"
-py "04_GBM_and_Risk_Analysis/what ever you do i dont even understand what you did/background_code/phase04b_report.py"
-py -m unittest discover -s "04_GBM_and_Risk_Analysis/what ever you do i dont even understand what you did/background_code" -p test_apple_volatility.py -v
+py "04_GBM_and_Risk_Analysis/Historical_Volatility_Forecasting_and_Synthetic_Option_Pricing/background_code/apple_volatility.py"
+py "04_GBM_and_Risk_Analysis/Historical_Volatility_Forecasting_and_Synthetic_Option_Pricing/background_code/volatility_controls.py"
+py "04_GBM_and_Risk_Analysis/Historical_Volatility_Forecasting_and_Synthetic_Option_Pricing/background_code/phase04b_report.py"
+py -m unittest discover -s "04_GBM_and_Risk_Analysis/Historical_Volatility_Forecasting_and_Synthetic_Option_Pricing/background_code" -p test_apple_volatility.py -v
 ```
 
 These commands write background outputs here. They do not replace the chapter's actual-quote application, conclusion or project overview. Raw data and row-level ledgers remain under ignored data/.
