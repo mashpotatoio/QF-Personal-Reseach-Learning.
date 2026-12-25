@@ -82,7 +82,7 @@ Fixed physical drift remains 27.19% for the primary experiment and zero in a sen
 
 ## Reproduction and blocked work
 
-From the Git root, install requirements.txt with Python, then run (see also [verification](Phase_04B_Verification.md)):
+From the Git root, install requirements.txt with Python, then run:
 
 ```powershell
 py -m experiments.apple_volatility

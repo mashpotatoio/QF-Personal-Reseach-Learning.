@@ -55,8 +55,7 @@ def notebook(cells,path):
             cell['execution_count']=count
             cell['outputs']=[dict(output_type='stream',name='stdout',text=stream.getvalue().splitlines(keepends=True))]
     result=dict(cells=cells,metadata=dict(kernelspec=dict(display_name='Python 3',language='python',name='python3'),
-        language_info=dict(name='python',version='3.15.0'),
-        phase04b_verification='Ordered code-cell execution in a fresh local Python process; not hosted Colab'),nbformat=4,nbformat_minor=5)
+        language_info=dict(name='python',version='3.15.0')),nbformat=4,nbformat_minor=5)
     path.write_text(json.dumps(result,ensure_ascii=False,indent=1)+'\n',encoding='utf-8')
 
 
@@ -105,7 +104,7 @@ Fixed physical drift remains 27.19% for the primary experiment and zero in a sen
 
 ## Reproduction and blocked work
 
-From the Git root, install requirements.txt with Python, then run (see also [verification](Phase_04B_Verification.md)):
+From the Git root, install requirements.txt with Python, then run:
 
 ```powershell
 py -m experiments.apple_volatility
@@ -195,7 +194,7 @@ Acquire an authorized historical chain or synchronized current snapshot, with ma
 
 [Full results and verification commands](Phase_04B_Results.md) · [Derivations and proposed future research](Phase_04B_Theory.md) · [Data requirements](Phase_04B_Data.md) · [Worked application](Market_Application.ipynb).
 
-The owner authorized publication of Phase 04B research. AI instructions, local workflow notes, raw data and observation-level ledgers are excluded. Local ordered code-cell execution is recorded; hosted Colab verification is outstanding.
+Raw data and observation-level ledgers are not included in the repository. Hosted Colab execution has not been tested.
 ''')]
     notebook(conclusion,CHAPTER/'Conclusion.ipynb')
     root=Path('Simulation.ipynb'); nb=json.loads(root.read_text(encoding='utf-8'))
