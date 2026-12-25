@@ -58,6 +58,8 @@ Continue to [binomial option pricing](02_Option_Pricing/README.md) after the [Ph
 
 [Apple GBM and Monte Carlo risk](04_GBM_and_Risk_Analysis/README.md)
 
+[Phase 04B: historical versus implied volatility](04_GBM_and_Risk_Analysis/Phase_04B_Results.md) — historical controls and synthetic option analysis complete; market-IV evaluation awaits authorized option data. [Conclusion notebook](04_GBM_and_Risk_Analysis/Conclusion.ipynb).
+
 [Phase 05 mean reversion and synthetic parameter recovery](05_Ornstein_Uhlenbeck/README.md)
 
 [Phase 06 Merton jump diffusion and Bitcoin calibration](06_Merton_Jump_Diffusion/README.md)

@@ -1,5 +1,13 @@
 # Apple GBM and Monte Carlo risk
 
+## Phase 04B extension: does option IV improve the forecast?
+
+[Conclusion notebook](Conclusion.ipynb) · [Worked application](Market_Application.ipynb) · [Frozen protocol](Phase_04B_Protocol.md) · [Theory](Phase_04B_Theory.md) · [Results and reproduction](Phase_04B_Results.md) · [Data availability](Phase_04B_Data.md).
+
+Historical controls and synthetic pricing tests are complete. On 482 matched 30-calendar-day forecasts, fixed-volatility MAE is 8.92 annual percentage points, versus 9.90 for rolling60 and 9.22 for EWMA; paired QLIKE intervals include zero. No authorized AAPL options history or synchronized current chain is available, so empirical IV superiority, market smile diagnostics and a prospective market forecast remain untested. The original accepted Phase 04 evidence below is preserved. See [Chapter 02](../02_Option_Pricing/README.md) for binomial foundations and planned [Chapter 08](../08_Black_Scholes_and_Greeks/) for Black–Scholes research.
+
+## Accepted Phase 04 checkpoint
+
 The model estimates annualized volatility of 29.05% and GBM drift of 27.19% from 2,263 daily adjusted-close log returns in 2015–2023. The annualized log-return mean is 22.97%. Observed excess kurtosis was 5.40. A normal daily log-return model therefore misses a feature that matters for tail estimates.
 
 With a fixed seed and 100,000 simulated paths, mean one-year wealth per initial dollar was 1.31339 versus the analytical 1.31248 (Monte Carlo standard error 0.00123). Euler and exact paths share the same daily shocks; their one-year root mean squared difference was 0.00521 per initial dollar. These are simulation checks conditional on the calibration parameters.

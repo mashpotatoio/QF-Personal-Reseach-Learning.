@@ -1,0 +1,72 @@
+{
+  "common_vol": 0.25791991551113497,
+  "n_calibration": 4,
+  "n_validation": 32,
+  "gbm": [
+    {
+      "model": "Historical reference",
+      "sigma": 0.29049751720408457,
+      "analytic_mean": 102.29184673614323,
+      "mc_mean": 102.31623524081212,
+      "mean_se": 0.027174202151894693,
+      "analytic_variance": 73.84372625920382,
+      "mc_variance": 74.45553527928513,
+      "analytic_quantiles": [
+        86.48338778740012,
+        101.93279972321352,
+        120.14209809813367
+      ],
+      "mc_quantiles": [
+        86.4921062482768,
+        101.96706708627002,
+        120.21536706951919
+      ]
+    },
+    {
+      "model": "Illustrative lower volatility",
+      "sigma": 0.2,
+      "analytic_mean": 102.29184673614323,
+      "mc_mean": 102.30806956827942,
+      "mean_se": 0.018691424657468265,
+      "analytic_variance": 34.93693557258127,
+      "mc_variance": 35.20986383694868,
+      "analytic_quantiles": [
+        91.1954248914642,
+        102.12150231802966,
+        114.35662751835547
+      ],
+      "mc_quantiles": [
+        91.20175426798636,
+        102.14513694542346,
+        114.4046376112701
+      ]
+    },
+    {
+      "model": "Illustrative higher volatility",
+      "sigma": 0.4,
+      "analytic_mean": 102.29184673614323,
+      "mc_mean": 102.3268428160375,
+      "mean_se": 0.03747655348353111,
+      "analytic_variance": 140.44920610039674,
+      "mc_variance": 141.69989278736944,
+      "analytic_quantiles": [
+        81.03216355240393,
+        101.61216920034393,
+        127.41894671147551
+      ],
+      "mc_quantiles": [
+        81.04341194282249,
+        101.65920814145517,
+        127.52595720557116
+      ]
+    }
+  ],
+  "american": {
+    "american_put_price": 20.616981952502965,
+    "european_put_price": 19.880686855018055,
+    "european_iv_of_american_price": 0.28584240805345407,
+    "american_iv": 0.2499999999998409,
+    "steps": 800,
+    "dividend_assumption": "continuous 1% yield, no dated cash dividends"
+  }
+}

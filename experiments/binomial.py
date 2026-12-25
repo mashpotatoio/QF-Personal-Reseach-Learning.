@@ -34,11 +34,15 @@ def tree(spot, strike, up, down, growth, steps, kind):
     return stock,value,delta,cash
 
 
-def crr_price(spot,strike,rate,yield_rate,vol,years,steps,kind):
+def crr_price(spot,strike,rate,yield_rate,vol,years,steps,kind,american=False):
+    """CRR with continuous dividend yield; no discrete cash-dividend approximation."""
     validate(spot,strike,steps)
     if not all(map(isfinite,(rate,yield_rate,vol,years))) or min(vol,years)<0:
         raise ValueError("Expected finite rates and nonnegative volatility and maturity")
     if years==0 or vol==0:
+        if american:
+            times = np.linspace(0,years,steps+1)
+            return float(np.max(np.exp(-rate*times)*payoff(spot*np.exp((rate-yield_rate)*times),strike,kind)))
         return exp(-rate*years)*payoff(spot*exp((rate-yield_rate)*years),strike,kind)
     dt = years/steps
     jump = vol*sqrt(dt)
@@ -48,8 +52,11 @@ def crr_price(spot,strike,rate,yield_rate,vol,years,steps,kind):
         raise ValueError("Growth outside tree branches; increase steps")
     value = payoff(spot*np.exp((2*np.arange(steps+1)-steps)*jump),strike,kind)
     discount = exp(-rate*dt)
-    for _ in range(steps):
+    for level in reversed(range(steps)):
         value = discount*((1-p)*value[:-1]+p*value[1:])
+        if american:
+            stock = spot*np.exp((2*np.arange(level+1)-level)*jump)
+            value = np.maximum(value,payoff(stock,strike,kind))
     return float(value[0])
 
 
